@@ -190,7 +190,8 @@
     "tamagochi": { "desc": "Mundo de mascotas: alimenta, juega, duerme y observa a otros." },
     "teamTerritory": { "desc": "Pinta el campo G×G más rápido que tus rivales: ticks, pintura, Challenge y recompensas con diamantes." },
     "mc2d": { "desc": "Minería 2D, cola al mundo, polvo e intercambio con diamantes de GameHub." },
-    "pumpkinDodge": { "desc": "Esquiva calabazas. Cada 20 segundos sobrevivido vale 1 diamante." }
+    "pumpkinDodge": { "desc": "Esquiva calabazas. Cada 20 segundos sobrevivido vale 1 diamante." },
+    "snowman": { "desc": "Esquiva carámbanos y bolas de nieve. Cada 20 segundos sobrevivido vale 1 diamante." }
   },
   "pumpkinDodge": {
     "timer": "{seconds} s",
@@ -199,6 +200,16 @@
     "saveError": "No se pudo guardar el resultado",
     "empty": "Aún no hay resultados",
     "controls": "WASD para mover. Clic en una calabaza para reiniciarla."
+  },
+  "snowman": {
+    "timer": "{seconds} s",
+    "survived": "Aguantaste: {seconds} s",
+    "reward": "+{count} diamantes",
+    "saveError": "No se pudo guardar el resultado",
+    "empty": "Aún no hay resultados",
+    "controls": "WASD para mover, Space para correr. La galleta cura 2 corazones.",
+    "topBtn": "TOP",
+    "topTitle": "TOP PLAYERS"
   },
   "teamTerritory": {
     "nav": { "hub": "Hub" },

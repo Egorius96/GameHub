@@ -15,6 +15,7 @@ import TamagochiWorldView from '../games/tamagochi/TamagochiWorldView.vue'
 import TeamTerritoryView from '../views/TeamTerritoryView.vue'
 import Minecraft2DOnlineView from '../views/Minecraft2DOnlineView.vue'
 import PumpkinDodgeView from '../games/pumpkin-dodge/PumpkinDodgeView.vue'
+import SnowmanView from '../games/snowman/SnowmanView.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -32,6 +33,7 @@ export const router = createRouter({
     { path: '/games/team-territory', component: TeamTerritoryView },
     { path: '/games/minecraft-2d-online', component: Minecraft2DOnlineView },
     { path: '/games/pumpkin-dodge', component: PumpkinDodgeView },
+    { path: '/games/snowman', component: SnowmanView },
     { path: '/store', component: StoreView },
     { path: '/leaderboard', component: LeaderboardView }
   ]

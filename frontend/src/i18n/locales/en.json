@@ -202,6 +202,9 @@
     },
     "pumpkinDodge": {
       "desc": "Dodge falling pumpkins. Every 20 seconds survived is worth 1 diamond."
+    },
+    "snowman": {
+      "desc": "Dodge icicles and snowballs. Every 20 seconds survived is worth 1 diamond."
     }
   },
   "pumpkinDodge": {
@@ -211,6 +214,16 @@
     "saveError": "Could not save the result",
     "empty": "No results yet",
     "controls": "WASD to move. Click a pumpkin to reset it."
+  },
+  "snowman": {
+    "timer": "{seconds} sec.",
+    "survived": "You lasted: {seconds} sec.",
+    "reward": "+{count} diamonds",
+    "saveError": "Could not save the result",
+    "empty": "No results yet",
+    "controls": "WASD to move, Space to sprint. Cookie restores 2 hearts.",
+    "topBtn": "TOP",
+    "topTitle": "TOP PLAYERS"
   },
   "teamTerritory": {
     "nav": {

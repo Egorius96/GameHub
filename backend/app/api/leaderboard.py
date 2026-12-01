@@ -10,7 +10,9 @@ from app.integrations.users_api import users_api
 
 router = APIRouter(prefix="/api/leaderboard", tags=["leaderboard"])
 
-_SCORE_GAMES = frozenset({settings.pro_racing_game_key, settings.pumpkin_dodge_game_key})
+_SCORE_GAMES = frozenset(
+    {settings.pro_racing_game_key, settings.pumpkin_dodge_game_key, settings.snowman_game_key}
+)
 
 
 def _score(user: dict, game_key: str) -> int:

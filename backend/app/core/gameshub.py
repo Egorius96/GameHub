@@ -55,6 +55,9 @@ def _ensure_game_progress_defaults(game_key: str, progress: dict) -> dict:
     elif game_key == settings.pumpkin_dodge_game_key:
         progress.setdefault("playtime", 0)
         progress.setdefault("high_score_seconds", 0)
+    elif game_key == settings.snowman_game_key:
+        progress.setdefault("playtime", 0)
+        progress.setdefault("high_score_seconds", 0)
     elif game_key == settings.minecraft_2d_online_game_key:
         progress.setdefault("playtime", 0)
         progress.setdefault("diamond_dust", 0)

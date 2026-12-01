@@ -107,6 +107,8 @@ const mc2dOnline = computed(() => Number(presence.value.by_game?.minecraft_2d_on
 const mc2dTime = computed(() => Number(gamesProgress.value?.minecraft_2d_online?.playtime ?? 0))
 const pumpkinOnline = computed(() => Number(presence.value.by_game?.pumpkin_dodge ?? 0))
 const pumpkinTime = computed(() => Number(gamesProgress.value?.pumpkin_dodge?.playtime ?? 0))
+const snowmanOnline = computed(() => Number(presence.value.by_game?.snowman ?? 0))
+const snowmanTime = computed(() => Number(gamesProgress.value?.snowman?.playtime ?? 0))
 
 function hubOnlineCount(key: string): number {
   if (key === 'misha_pro_racing_game') return proRacingOnline.value
@@ -115,6 +117,7 @@ function hubOnlineCount(key: string): number {
   if (key === 'team_territory') return teamTerritoryOnline.value
   if (key === 'minecraft_2d_online') return mc2dOnline.value
   if (key === 'pumpkin_dodge') return pumpkinOnline.value
+  if (key === 'snowman') return snowmanOnline.value
   return 0
 }
 
@@ -465,6 +468,11 @@ function openPumpkinDodge() {
   router.push('/games/pumpkin-dodge')
 }
 
+function openSnowman() {
+  playSfx('button')
+  router.push('/games/snowman')
+}
+
 function closeMc2dWipModal() {
   showMc2dWipModal.value = false
 }
@@ -497,6 +505,7 @@ function hubGameOpenClass(key: string): string {
   if (key === 'team_territory') return 'hub-game-open-btn--tt'
   if (key === 'minecraft_2d_online') return 'hub-game-open-btn--mc2d'
   if (key === 'pumpkin_dodge') return 'hub-game-open-btn--pumpkin'
+  if (key === 'snowman') return 'hub-game-open-btn--snowman'
   return ''
 }
 
@@ -537,6 +546,7 @@ const gamesForTop = computed(() => {
     { key: 'team_territory', title: 'Team Territory', open: openTeamTerritory },
     { key: 'minecraft_2d_online', title: 'Minecraft 2D Online', open: openMinecraft2D },
     { key: 'pumpkin_dodge', title: 'Pumpkin Dodge', open: openPumpkinDodge },
+    { key: 'snowman', title: 'Snowman', open: openSnowman },
   ]
   return [...list].sort((a, b) => (Number(counts[b.key] ?? 0) - Number(counts[a.key] ?? 0)) || a.key.localeCompare(b.key))
 })
@@ -711,6 +721,7 @@ async function confirmDeleteAccount() {
                   <span v-if="g.key === 'team_territory'" style="opacity:0.75;">{{ fmtPlaytime(teamTerritoryTime) }}</span>
                   <span v-if="g.key === 'minecraft_2d_online'" style="opacity:0.75;">{{ fmtPlaytime(mc2dTime) }}</span>
                   <span v-if="g.key === 'pumpkin_dodge'" style="opacity:0.75;">{{ fmtPlaytime(pumpkinTime) }}</span>
+                  <span v-if="g.key === 'snowman'" style="opacity:0.75;">{{ fmtPlaytime(snowmanTime) }}</span>
                 </div>
                 <div class="hub-game-desc">
                   {{ i18nT(String(catalog[g.key]?.description_code ?? '')) }}
@@ -1075,6 +1086,12 @@ async function confirmDeleteAccount() {
 }
 .hub-game-open-btn--pumpkin::before {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.72) 100%);
+}
+.hub-game-open-btn--snowman {
+  background-image: url('/assets/games/snowman/game_background.png');
+}
+.hub-game-open-btn--snowman::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.7) 100%);
 }
 .hub-game-open-label {
   position: relative;

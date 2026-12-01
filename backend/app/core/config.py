@@ -17,6 +17,7 @@ class Settings(BaseModel):
     team_territory_game_key: str = "team_territory"
     minecraft_2d_online_game_key: str = "minecraft_2d_online"
     pumpkin_dodge_game_key: str = "pumpkin_dodge"
+    snowman_game_key: str = "snowman"
     """development | production — при production запрещён TEAM_TERRITORY_DEBUG_SOLO_LOBBY."""
     gamehub_env: str = Field(default_factory=lambda: (os.getenv("GAMEHUB_ENV") or "development").strip().lower())
     team_territory_debug_solo_lobby: bool = Field(

@@ -190,7 +190,8 @@
     "tamagochi": { "desc": "Mondo di animali: nutri, gioca, dormi e osserva gli altri." },
     "teamTerritory": { "desc": "Colora il campo G×G più velocemente degli avversari: tick, vernice, Challenge e ricompense in diamanti." },
     "mc2d": { "desc": "Scavo 2D, coda nel mondo, polvere e scambio con i diamanti di GameHub." },
-    "pumpkinDodge": { "desc": "Schiva le zucche. Ogni 20 secondi sopravvissuti valgono 1 diamante." }
+    "pumpkinDodge": { "desc": "Schiva le zucche. Ogni 20 secondi sopravvissuti valgono 1 diamante." },
+    "snowman": { "desc": "Schiva ghiaccioli e palle di neve. Ogni 20 secondi sopravvissuti valgono 1 diamante." }
   },
   "pumpkinDodge": {
     "timer": "{seconds} sec.",
@@ -199,6 +200,16 @@
     "saveError": "Impossibile salvare il risultato",
     "empty": "Nessun risultato",
     "controls": "WASD per muoverti. Clic su una zucca per riportarla su."
+  },
+  "snowman": {
+    "timer": "{seconds} sec.",
+    "survived": "Hai resistito: {seconds} sec.",
+    "reward": "+{count} diamanti",
+    "saveError": "Impossibile salvare il risultato",
+    "empty": "Nessun risultato",
+    "controls": "WASD per muoverti, Space per correre. Il biscotto cura 2 cuori.",
+    "topBtn": "TOP",
+    "topTitle": "TOP PLAYERS"
   },
   "teamTerritory": {
     "nav": { "hub": "Hub" },
