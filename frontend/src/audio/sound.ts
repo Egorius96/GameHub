@@ -9,6 +9,8 @@ const sfx: Record<string, HTMLAudioElement> = {
   gameover: new Audio('/assets/original_music/gameover.mp3'),
   purchase: new Audio('/assets/original_music/purchase.mp3'),
   overtake: new Audio('/assets/original_music/diamond.mp3'),
+  damage: new Audio('/assets/games/snowman/damage.mp3'),
+  heal: new Audio('/assets/games/snowman/heal_hp.mp3'),
 }
 
 const gameMusicList = [

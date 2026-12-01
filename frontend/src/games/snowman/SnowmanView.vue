@@ -26,7 +26,7 @@ const HEAL_FX_MS = 780
 const BTN_PRESS_MS = 160
 const ASSET = '/assets/games/snowman'
 const GAME_KEY = 'snowman'
-const MUSIC_COUNT = 7
+const MUSIC_COUNT = 8
 const MUSIC_VOLUME = 0.1
 const GAMEOVER_MUSIC_PAUSE_MS = 2800
 
@@ -237,6 +237,7 @@ function step(): void {
     hitFxMs = HIT_FX_MS
     healFxMs = 0
     healSparks.length = 0
+    playSfx('damage')
   }
 
   if (!cookie.active && simMs >= cookieNextSpawnMs) {
@@ -256,6 +257,7 @@ function step(): void {
       healFxMs = HEAL_FX_MS
       hitFxMs = 0
       spawnHealBurst()
+      playSfx('heal')
     } else if (cookie.y > HEIGHT) {
       hideCookie()
       armCookieSpawn(simMs)
@@ -376,7 +378,7 @@ async function startGame(): Promise<void> {
   draw()
   if (!musicMuted) {
     if (musicPausedForGameover || !music) {
-      playTrack(musicIndex ? nextMusicIndex() : 1 + Math.floor(Math.random() * MUSIC_COUNT))
+      playTrack(randomMusicIndex(musicIndex || undefined))
     } else {
       ensureMusic()
     }
@@ -812,9 +814,15 @@ function musicSrc(index: number): string {
   return `${ASSET}/music/main_theme${index}.mp3`
 }
 
-function nextMusicIndex(): number {
-  if (musicIndex < 1 || musicIndex >= MUSIC_COUNT) return 1
-  return musicIndex + 1
+function randomMusicIndex(exclude?: number): number {
+  if (MUSIC_COUNT <= 1) return 1
+  let next = 1 + Math.floor(Math.random() * MUSIC_COUNT)
+  if (exclude && exclude >= 1 && exclude <= MUSIC_COUNT) {
+    while (next === exclude) {
+      next = 1 + Math.floor(Math.random() * MUSIC_COUNT)
+    }
+  }
+  return next
 }
 
 function clearMusicSwitchTimer(): void {
@@ -826,7 +834,7 @@ function clearMusicSwitchTimer(): void {
 
 function onMusicEnded(): void {
   if (musicPausedForGameover || musicMuted) return
-  playTrack(nextMusicIndex())
+  playTrack(randomMusicIndex(musicIndex))
 }
 
 function disposeMusic(): void {
@@ -862,7 +870,7 @@ function playTrack(index: number): void {
 function ensureMusic(): void {
   if (musicMuted || musicPausedForGameover) return
   if (!music) {
-    playTrack(1 + Math.floor(Math.random() * MUSIC_COUNT))
+    playTrack(randomMusicIndex())
     return
   }
   if (music.paused) void music.play().catch(() => {})
@@ -954,11 +962,11 @@ function silenceThenNextTrack(): void {
   if (music) {
     music.pause()
   }
-  const fromIndex = musicIndex || 1
+  const fromIndex = musicIndex || 0
   musicSwitchTimer = window.setTimeout(() => {
     musicSwitchTimer = 0
     if (musicMuted) return
-    playTrack(fromIndex >= MUSIC_COUNT ? 1 : fromIndex + 1)
+    playTrack(randomMusicIndex(fromIndex || undefined))
   }, GAMEOVER_MUSIC_PAUSE_MS)
 }
 
